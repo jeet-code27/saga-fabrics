@@ -100,6 +100,12 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSizeChart }) => {
                 </div>
               </li>
               <li className="flex items-center gap-2">
+                <Phone className="w-4 h-4 text-[#7FA79A] shrink-0" />
+                <a href="tel:+917023352132" className="hover:text-[#FAF6F1] transition-colors">
+                  +91 70233 52132
+                </a>
+              </li>
+              <li className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-[#7FA79A] shrink-0" />
                 <a href="mailto:support@sagafabrics.in" className="hover:text-[#FAF6F1] transition-colors">
                   support@sagafabrics.in
