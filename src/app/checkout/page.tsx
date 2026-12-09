@@ -18,8 +18,8 @@ import {
   FileText,
   RotateCcw,
   Sparkles,
+  Mail,
 } from 'lucide-react';
-import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import { OrderSuccessModal } from '@/components/OrderSuccessModal';
 import { trackInitiateCheckout, trackAddPaymentInfo, trackPurchase, setUserData } from '@/lib/metaPixel';
 import { trackGABeginCheckout, trackGAAddPaymentInfo, trackGAPurchase } from '@/lib/gtag';
@@ -156,7 +156,7 @@ export default function CheckoutPage() {
 
     // Form Validations
     if (!form.name.trim() || !form.phone.trim() || !form.email.trim() || !form.address.trim() || !form.pincode.trim()) {
-      setError('Please fill in your Name, WhatsApp Mobile Number, Email, Address, and 6-digit Pincode.');
+      setError('Please fill in your Name, Mobile Number, Email, Address, and 6-digit Pincode.');
       return;
     }
 
@@ -426,7 +426,7 @@ export default function CheckoutPage() {
 
                     <div>
                       <label className="block text-xs font-semibold text-[#2B2723] mb-1.5 flex items-center justify-between">
-                        <span>WhatsApp Number <span className="text-rose-500">*</span></span>
+                        <span>Mobile Number <span className="text-rose-500">*</span></span>
                         <span className="text-[10px] text-[#1B4D3E] font-bold">For Live Tracking</span>
                       </label>
                       <input
@@ -696,18 +696,13 @@ export default function CheckoutPage() {
                 {/* Direct Founder Helpline Note */}
                 <div className="p-3.5 bg-[#FAF6F1] rounded-2xl border border-[#E4D9CC] flex items-center justify-between text-xs">
                   <div className="flex items-center gap-2">
-                    <WhatsAppIcon className="w-4 h-4 text-[#25D366] shrink-0" size="18px" />
+                    <Mail className="w-4 h-4 text-[#7A1B38] shrink-0" />
                     <span className="text-[#2B2723] font-medium">
-                      Questions regarding sizing or dispatch? WhatsApp founders:
+                      Questions regarding sizing or dispatch? Email us:
                     </span>
                   </div>
-                  <a
-                    href="https://wa.me/917023352132"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[#7A1B38] font-bold underline hover:text-[#5C142A]"
-                  >
-                    +91 70233 52132
+                  <a href="mailto:support@sagafabrics.in" className="text-[#7A1B38] font-bold underline hover:text-[#5C142A]">
+                    support@sagafabrics.in
                   </a>
                 </div>
 

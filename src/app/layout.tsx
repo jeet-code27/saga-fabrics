@@ -5,7 +5,6 @@ import { JsonLdSchema } from '@/components/JsonLdSchema';
 import { MetaPixel } from '@/components/MetaPixel';
 import { GoogleAnalytics } from '@/components/GoogleAnalytics';
 import { MicrosoftClarity } from '@/components/MicrosoftClarity';
-import { GlobalWhatsAppFloat } from '@/components/GlobalWhatsAppFloat';
 import { CartProvider } from '@/context/CartContext';
 import { ProductsProvider } from '@/context/ProductsContext';
 import { getStoreProducts } from '@/lib/productStore';
@@ -149,7 +148,6 @@ export default async function RootLayout({
         <CartProvider>
           {children}
           <CartDrawer />
-          <GlobalWhatsAppFloat />
           <MobileBottomNav />
         </CartProvider>
         </ProductsProvider>

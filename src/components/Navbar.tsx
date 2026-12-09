@@ -3,9 +3,8 @@
 import React, { useState, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ShoppingBag, Menu, X, Ruler, ChevronDown, ArrowRight, Search } from 'lucide-react';
-import { trackContact, trackSearch } from '@/lib/metaPixel';
-import { WhatsAppIcon } from '@/components/WhatsAppIcon';
+import { ShoppingBag, Menu, X, Ruler, ChevronDown, ArrowRight, Search, Mail } from 'lucide-react';
+import { trackSearch } from '@/lib/metaPixel';
 import { useCart } from '@/context/CartContext';
 import { CATEGORIES, CategoryFilter, shopHref, maxSaleDiscount } from '@/lib/catalog';
 import { SALE, isSaleLive } from '@/lib/sale';
@@ -295,15 +294,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             <Link href="/#faq" onClick={() => closeMenus()} className="px-2 py-3 border-b border-[#EFE6DA]">
               Fabric care & FAQs
             </Link>
-            <a
-              href="https://wa.me/917023352132"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackContact('WhatsApp Support', 'Navbar Menu')}
-              className="px-2 py-3 flex items-center gap-2"
-            >
-              <WhatsAppIcon className="w-4 h-4 text-[#25D366] shrink-0" size="16px" />
-              WhatsApp us: +91 70233 52132
+            <a href="mailto:support@sagafabrics.in" className="px-2 py-3 flex items-center gap-2">
+              <Mail className="w-4 h-4 text-[#7A1B38] shrink-0" />
+              Email us: support@sagafabrics.in
             </a>
           </nav>
         </div>

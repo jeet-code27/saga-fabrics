@@ -19,7 +19,7 @@ const FAQS: { q: string; a: React.ReactNode; sizeChart?: boolean }[] = [
   },
   {
     q: 'How do I pick the right size?',
-    a: 'Stitched pieces follow standard Indian sizes (XS to XXL). Check the size chart, or send us your bust and length on WhatsApp and we’ll tell you which size to order.',
+    a: 'Stitched pieces follow standard Indian sizes (XS to XXL). Check the size chart, or email us your bust and length and we’ll tell you which size to order.',
     sizeChart: true,
   },
   {
@@ -98,13 +98,8 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenSizeChart }) => {
 
         <p className="mt-8 text-center text-sm text-[#6F665E]">
           Still unsure?{' '}
-          <a
-            href="https://wa.me/917023352132"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[#7A1B38] font-medium underline underline-offset-2"
-          >
-            Message us on WhatsApp
+          <a href="mailto:support@sagafabrics.in" className="text-[#7A1B38] font-medium underline underline-offset-2">
+            Email us at support@sagafabrics.in
           </a>
           .
         </p>

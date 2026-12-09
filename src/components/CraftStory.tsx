@@ -1,9 +1,8 @@
 'use client';
 
+import { Mail } from 'lucide-react';
 import React from 'react';
 import Image from 'next/image';
-import { trackContact } from '@/lib/metaPixel';
-import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 
 const STEPS = [
   {
@@ -61,18 +60,15 @@ export const CraftStory: React.FC = () => {
                 karigars, and check every piece before it is packed at our studio in Jagatpura.
               </p>
               <p className="font-serif italic text-xl text-[#2B2723]">
-                Not sure about a size or a colour? Message us — one of us will reply.
+                Not sure about a size or a colour? Write to us — one of us will reply.
               </p>
             </div>
             <a
-              href="https://wa.me/917023352132"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackContact('WhatsApp Support', 'Founders Story Section')}
+              href="mailto:support@sagafabrics.in"
               className="mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#2B2723] hover:bg-black text-white text-sm font-medium transition-colors"
             >
-              <WhatsAppIcon className="w-4 h-4 fill-current text-[#25D366]" size="16px" />
-              Chat with us on WhatsApp
+              <Mail className="w-4 h-4" />
+              Email us
             </a>
           </div>
         </div>

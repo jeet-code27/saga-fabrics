@@ -338,7 +338,7 @@ export function ShopClient() {
             hand-embroidered chikankari suits and kurtis, unstitched 3-piece sets you can get tailored to your size,
             ready-to-wear velvet suit sets with stone work, festive silk kurtis and anti-tarnish jewellery. Some suit sets
             come with a free set of bangles. Orders are dispatched from Jaipur with free shipping
-            across India, and you can message us on WhatsApp for help with size or colour.
+            across India, and you can email us at support@sagafabrics.in for help with size or colour.
           </p>
         </section>
       </main>

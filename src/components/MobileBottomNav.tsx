@@ -3,10 +3,8 @@
 import React, { Suspense } from 'react';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
-import { Home, LayoutGrid, ShoppingBag, Sparkles, Snowflake } from 'lucide-react';
+import { Home, LayoutGrid, ShoppingBag, Sparkles, Snowflake, HelpCircle } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
-import { WhatsAppIcon } from '@/components/WhatsAppIcon';
-import { trackContact } from '@/lib/metaPixel';
 import { SALE, isSaleLive } from '@/lib/sale';
 
 // Product pages have their own sticky Buy bar; checkout/admin need the full screen.
@@ -88,16 +86,10 @@ function BottomNavInner() {
             Bag
           </button>
 
-          <a
-            href="https://wa.me/917023352132"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => trackContact('WhatsApp Support', 'Bottom Nav')}
-            className={itemCls(false)}
-          >
-            <WhatsAppIcon className="w-5 h-5 text-[#25D366]" size="20px" />
+          <Link href="/#faq" className={itemCls(false)}>
+            <HelpCircle className="w-5 h-5" />
             Help
-          </a>
+          </Link>
         </div>
       </nav>
     </>

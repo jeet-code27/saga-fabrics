@@ -12,8 +12,8 @@ import { SALE, isSaleLive, isSaleProduct } from '@/lib/sale';
 import { hasFreeEarrings, garmentNoun } from '@/lib/catalog';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
-import { trackViewContent, trackAddToCart, trackContact } from '@/lib/metaPixel';
-import { trackGAViewItem, trackGAAddToCart, trackGAContact } from '@/lib/gtag';
+import { trackViewContent, trackAddToCart } from '@/lib/metaPixel';
+import { trackGAViewItem, trackGAAddToCart } from '@/lib/gtag';
 import {
   Star,
   Shield,
@@ -28,7 +28,6 @@ import {
   Ruler,
   Scissors,
 } from 'lucide-react';
-import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import { DeliveryEstimator } from '@/components/DeliveryEstimator';
 
 interface ProductDetailClientProps {
@@ -133,10 +132,6 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
     }
   };
 
-  // WhatsApp is for questions and support only; orders go through checkout.
-  const whatsappMessage = encodeURIComponent(
-    `Hi Saga Fabrics! I have a question about this product:\n${product.title}\nhttps://sagafabrics.in/products/${product.id}`
-  );
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF6F1] text-[#2B2723] selection:bg-[#7A1B38] selection:text-white">
@@ -466,7 +461,7 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
             </div>
           )}
 
-          {/* Primary Action Buttons - Add to Bag, Buy Now & WhatsApp */}
+          {/* Primary Action Buttons - Add to Bag & Buy Now */}
           <div className="space-y-3 pt-1 w-full">
             {!product.inStock && (
               <div className="p-4 rounded-2xl bg-[#F3ECE2] border border-[#E4D9CC] text-sm text-[#2B2723]">
@@ -474,7 +469,7 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
                 <p className="text-[#6F665E] mt-0.5">
                   This piece is out of stock right now.{' '}
                   <Link href="/shop" className="text-[#7A1B38] underline underline-offset-2">See what&apos;s available</Link>
-                  {' '}or message us on WhatsApp to ask about a restock.
+                  {' '}or email support@sagafabrics.in to ask about a restock.
                 </p>
               </div>
             )}
@@ -500,20 +495,12 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
               </button>
             </div>}
 
-            {/* Questions about size, colour or fabric */}
-            <a
-              href={`https://wa.me/917023352132?text=${whatsappMessage}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => {
-                trackContact('WhatsApp Product Question', product.title);
-                trackGAContact('WhatsApp Product Question');
-              }}
-              className="w-full py-3 px-4 bg-white hover:bg-emerald-50 text-[#1E8E4B] border border-[#25D366]/50 font-semibold rounded-2xl transition-colors text-xs sm:text-sm flex items-center justify-center gap-2.5 text-center cursor-pointer"
-            >
-              <WhatsAppIcon className="w-5 h-5 fill-current shrink-0" size="18px" />
-              <span>Have a question? Ask us on WhatsApp</span>
-            </a>
+            <p className="text-center text-xs sm:text-sm text-[#6F665E]">
+              Questions about size, colour or fabric?{' '}
+              <a href="mailto:support@sagafabrics.in" className="text-[#7A1B38] font-medium underline underline-offset-2">
+                Email us
+              </a>
+            </p>
           </div>
 
           {/* PIN Code Delivery Estimator (5-7 Days Realistic Guarantee) */}
@@ -726,21 +713,6 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
-          {/* Ask a question on WhatsApp */}
-          <a
-            href={`https://wa.me/917023352132?text=${whatsappMessage}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => {
-              trackContact('WhatsApp Product Question', product.title);
-              trackGAContact('WhatsApp Product Question');
-            }}
-            aria-label="Ask a question on WhatsApp"
-            className="p-2.5 bg-[#25D366] hover:bg-[#20BE5C] text-white rounded-xl shadow-md flex items-center justify-center cursor-pointer transition-all active:scale-95"
-          >
-            <WhatsAppIcon className="w-4 h-4 fill-current shrink-0" size="18px" />
-          </a>
-
           {!product.inStock && (
             <span className="py-2.5 px-4 bg-[#F3ECE2] text-[#6F665E] font-bold text-xs rounded-xl">Sold out</span>
           )}
@@ -766,25 +738,6 @@ export const ProductDetailClient: React.FC<ProductDetailClientProps> = ({
         </div>
       </div>
 
-      {/* Floating WhatsApp help button (desktop only) */}
-      <aside className="hidden sm:block fixed bottom-8 right-8 z-40 group animate-fadeIn">
-        <a
-          href={`https://wa.me/917023352132?text=${whatsappMessage}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => {
-            trackContact('WhatsApp Product Question', product.title);
-            trackGAContact('WhatsApp Product Question');
-          }}
-          className="flex items-center gap-2.5 bg-[#25D366] hover:bg-[#20BE5C] text-white pl-3.5 pr-4 py-2.5 sm:py-3 rounded-full shadow-2xl transition-all duration-300 hover:scale-105 ring-4 ring-white/90 border border-[#20BE5C] cursor-pointer"
-          title="Ask us on WhatsApp"
-        >
-          <WhatsAppIcon className="w-5 h-5 fill-current shrink-0" size="20px" />
-          <span className="text-xs font-bold tracking-wide">
-            Questions? Chat on WhatsApp
-          </span>
-        </a>
-      </aside>
     </div>
   );
 };

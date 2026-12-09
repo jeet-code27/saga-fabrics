@@ -27,9 +27,8 @@ import { FaqSection } from '@/components/FaqSection';
 import { AtelierLocation } from '@/components/AtelierLocation';
 import { Footer } from '@/components/Footer';
 import { SizeChartModal } from '@/components/SizeChartModal';
-import { ArrowRight } from 'lucide-react';
-import { trackSearch, trackContact } from '@/lib/metaPixel';
-import { WhatsAppIcon } from '@/components/WhatsAppIcon';
+import { ArrowRight, Mail } from 'lucide-react';
+import { trackSearch } from '@/lib/metaPixel';
 import { trackGASearch } from '@/lib/gtag';
 
 const HOME_TABS: CategoryFilter[] = ['All', 'Sale', 'Velvet', 'Short Kurti', 'Unstitched', 'Stitched', 'Jewellery'];
@@ -190,17 +189,14 @@ export default function HomePage() {
           <div className="relative z-10 max-w-2xl mx-auto text-center">
             <h3 className="text-3xl sm:text-4xl font-serif text-[#FBEFD3]">Need help picking an outfit?</h3>
             <p className="mt-3 text-sm sm:text-base text-[#F6E7C1]/80">
-              Tell us the occasion and your size on WhatsApp. We&apos;ll send you a few options with real photos.
+              Email us the occasion and your size, and we&apos;ll send you a few options with real photos.
             </p>
             <a
-              href="https://wa.me/917023352132?text=Hi%20Saga%20Fabrics!%20Can%20you%20help%20me%20pick%20an%20outfit%3F"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackContact('WhatsApp Support', 'Home Help Strip')}
-              className="mt-6 inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#25D366] hover:bg-[#20BE5C] text-white text-sm font-semibold transition-colors"
+              href="mailto:support@sagafabrics.in?subject=Help%20picking%20an%20outfit"
+              className="mt-6 inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#D9B871] hover:bg-[#E6C98A] text-[#3A0B1A] text-sm font-semibold transition-colors"
             >
-              <WhatsAppIcon className="w-4 h-4 fill-current" size="16px" />
-              Chat on WhatsApp
+              <Mail className="w-4 h-4" />
+              Email us
             </a>
           </div>
         </section>

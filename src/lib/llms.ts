@@ -30,7 +30,6 @@ const HEADER = `# Saga Fabrics
 - **Headquarters:** Jagatpura, Jaipur, Rajasthan - 302017, India
 - **MSME Udyam Registration:** UDYAM-RJ-17-0677985
 - **Contact Email:** support@sagafabrics.in
-- **Customer Support Phone & WhatsApp:** +91 70233 52132
 - **Delivery:** Free shipping across India; orders dispatched from Jaipur
 - **Payment:** Razorpay secure checkout (UPI, Google Pay, PhonePe, cards, net banking)
 - **Sizing:** Stitched pieces come in standard sizes; unstitched sets can be tailored to any size`;

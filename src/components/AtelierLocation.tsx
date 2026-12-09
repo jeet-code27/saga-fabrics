@@ -1,18 +1,11 @@
 'use client';
 
 import React from 'react';
-import { MapPin, Clock, Navigation, Video } from 'lucide-react';
-import { WhatsAppIcon } from '@/components/WhatsAppIcon';
-import { trackContact } from '@/lib/metaPixel';
-import { trackGAContact } from '@/lib/gtag';
+import { MapPin, Clock, Navigation, Video, Mail } from 'lucide-react';
 
 const MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=Saga+Fabrics+Jagatpura+Jaipur';
 
 export const AtelierLocation: React.FC = () => {
-  const visitMessage = encodeURIComponent(
-    'Hi Saga Fabrics! I would like to visit the Jaipur studio / see some pieces on a video call.'
-  );
-
   return (
     <section id="location" className="py-14 md:py-24 bg-[#FAF6F1]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-12 grid lg:grid-cols-[0.85fr_1.15fr] gap-8 lg:gap-12 items-stretch">
@@ -21,7 +14,7 @@ export const AtelierLocation: React.FC = () => {
           <h2 className="mt-1 text-3xl sm:text-5xl font-serif text-[#2B2723] leading-tight">Come see the fabric in person</h2>
           <p className="mt-4 text-[15px] text-[#5A524B] leading-relaxed">
             Every order is packed and shipped from our studio in Jagatpura. You’re welcome to drop by — or if you’re
-            far from Jaipur, we’ll happily show you any piece on a WhatsApp video call.
+            far from Jaipur, we’ll happily show you any piece on a video call — just email us to set one up.
           </p>
 
           <dl className="mt-6 space-y-4 text-sm">
@@ -58,16 +51,10 @@ export const AtelierLocation: React.FC = () => {
               <Navigation className="w-4 h-4" /> Get directions
             </a>
             <a
-              href={`https://wa.me/917023352132?text=${visitMessage}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => {
-                trackContact('Atelier Visit Inquiry', 'Jaipur Map Section');
-                trackGAContact('Atelier Visit Inquiry');
-              }}
+              href="mailto:support@sagafabrics.in?subject=Studio%20visit%20or%20video%20call"
               className="inline-flex items-center justify-center gap-2 py-3 rounded-full border border-[#2B2723] hover:bg-[#2B2723] hover:text-white text-sm font-medium transition-colors"
             >
-              <WhatsAppIcon className="w-4 h-4 fill-current" size="16px" /> Book a visit or call
+              <Mail className="w-4 h-4" /> Book a visit or video call
             </a>
           </div>
         </div>

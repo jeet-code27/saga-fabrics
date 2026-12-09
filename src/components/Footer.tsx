@@ -4,8 +4,6 @@ import React from 'react';
 import { MapPin, Phone, Mail, Globe, Share2, ShieldCheck, Lock, Ruler } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { trackContact } from '@/lib/metaPixel';
-import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 
 interface FooterProps {
   onOpenSizeChart?: () => void;
@@ -100,18 +98,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSizeChart }) => {
                     Open in Google Maps
                   </a>
                 </div>
-              </li>
-              <li className="flex items-center gap-2">
-                <WhatsAppIcon className="w-4 h-4 text-[#25D366] shrink-0" size="16px" />
-                <a
-                  href="https://wa.me/917023352132"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackContact('WhatsApp Support', 'Footer Support Link')}
-                  className="hover:text-[#FAF6F1] transition-colors"
-                >
-                  +91 70233 52132 (WhatsApp)
-                </a>
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-[#7FA79A] shrink-0" />
