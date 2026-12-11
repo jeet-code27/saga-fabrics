@@ -51,7 +51,7 @@ const cachedAll = unstable_cache(
       return PRODUCTS;
     }
   },
-  ['all-products-v8'],
+  ['all-products-v9'],
   { tags: [PRODUCTS_TAG] }
 );
 

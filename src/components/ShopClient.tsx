@@ -43,6 +43,7 @@ const SHOP_INTRO: Record<CategoryFilter, string> = {
   All: 'Hand-embroidered chikankari, velvet suit sets, silk kurtis and anti-tarnish jewellery from our Jaipur studio. Free shipping across India.',
   Sale: 'Our current offers on suits, kurtis and jewellery. Free shipping across India.',
   Velvet: 'Stitched velvet kurta, pants and dupatta sets with stone work, in sizes L and XL.',
+  Warm: 'Stitched warm suit sets for winter: kurta, pants and dupatta, in sizes XS to XXL.',
   'Short Kurti': 'Ready-to-wear short kurtis in cotton chikankari and festive silk.',
   Unstitched: 'Kurta, bottom and dupatta lengths you can get tailored to any size.',
   Stitched: 'Ready-to-wear kurtis and suit sets in standard sizes.',
@@ -173,18 +174,6 @@ export function ShopClient() {
         </fieldset>
       )}
 
-      <fieldset>
-        <legend className="text-xs font-semibold uppercase tracking-wider text-[#2B2723] mb-3">Offers</legend>
-        <label className="flex items-center gap-2.5 text-sm text-[#4A433D] cursor-pointer">
-          <input
-            type="checkbox"
-            checked={filters.giftOnly}
-            onChange={() => setFilters((f) => ({ ...f, giftOnly: !f.giftOnly }))}
-            className="w-4 h-4 accent-[#7A1B38]"
-          />
-          Comes with free bangles
-        </label>
-      </fieldset>
     </div>
   );
 
@@ -336,8 +325,8 @@ export function ShopClient() {
           <p className="mt-3 text-sm sm:text-[15px] text-[#5A524B] leading-relaxed">
             Every piece at Saga Fabrics is picked by our founders and checked in Jaipur before it ships. You&apos;ll find
             hand-embroidered chikankari suits and kurtis, unstitched 3-piece sets you can get tailored to your size,
-            ready-to-wear velvet suit sets with stone work, festive silk kurtis and anti-tarnish jewellery. Some suit sets
-            come with a free set of bangles. Orders are dispatched from Jaipur with free shipping
+            ready-to-wear velvet and warm winter suit sets, festive silk kurtis and anti-tarnish jewellery. Orders are
+            dispatched from Jaipur with free shipping
             across India, and you can email us at support@sagafabrics.in for help with size or colour.
           </p>
         </section>

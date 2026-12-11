@@ -5,6 +5,7 @@ export type CategoryFilter =
   | 'All'
   | 'Sale'
   | 'Velvet'
+  | 'Warm'
   | 'Unstitched'
   | 'Stitched'
   | 'Short Kurti'
@@ -22,6 +23,7 @@ export interface CategoryDef {
 export const CATEGORIES: CategoryDef[] = [
   { key: 'Sale', slug: 'sale', label: 'Sale', image: '/images/products/wine-maroon-silk-short-kurti.webp' },
   { key: 'Velvet', slug: 'velvet-suits', label: 'Velvet Suits', image: '/images/products/velvet-suit-set-emerald-green.jpg' },
+  { key: 'Warm', slug: 'warm-suits', label: 'Warm Suits', image: '/images/products/warm-suit-teal-green.webp' },
   { key: 'Short Kurti', slug: 'short-kurti', label: 'Short Kurtis', image: '/images/products/hand-embroidered-white-royal-blue-chikankari-kurti.webp' },
   { key: 'Unstitched', slug: 'unstitched', label: 'Unstitched Suits', image: '/images/products/chikankari-cotton-suit-sea-green.webp' },
   { key: 'Stitched', slug: 'stitched', label: 'Stitched Suits', image: '/images/products/stitched-suit-emerald-green.webp' },
@@ -57,6 +59,9 @@ const SLUG_ALIASES: Record<string, CategoryFilter> = {
   'complete-set': '3-Piece Set',
   'velvet-suits': 'Velvet',
   velvet: 'Velvet',
+  'warm-suits': 'Warm',
+  warm: 'Warm',
+  winter: 'Warm',
 };
 
 export const categoryFromSlug = (slug: string | null | undefined): CategoryFilter =>
@@ -93,6 +98,8 @@ export const filterProductByCategory = (p: Product, filter: CategoryFilter): boo
       return !isJewellery(p) && !isUnstitched(p);
     case 'Short Kurti':
       return p.tags.includes('Short Kurti') || text(p).includes('short kurti');
+    case 'Warm':
+      return p.tags.includes('Warm Suit');
     case 'Velvet':
       return p.tags.includes('Velvet Suit') || /velvet/i.test(p.title);
     case '3-Piece Set':
@@ -111,6 +118,8 @@ export const productKind = (p: Product): string => {
   if (p.tags.includes('Silk Kurti')) return 'Silk Kurti';
   if (p.tags.includes('Short Kurti')) return 'Short Kurti';
   if (p.tags.includes('Long Kurti')) return 'Long Kurti';
+  if (p.tags.includes('Warm Suit')) return 'Warm Suit';
+  if (p.tags.includes('Velvet Suit')) return 'Velvet Suit';
   if (p.tags.includes('Stitched Suit')) return 'Stitched Suit';
   return 'Ready to Wear';
 };
@@ -130,7 +139,7 @@ export const hasFreeGift = (p: Product): boolean => hasFreeEarrings(p) || p.tags
 
 // What to call the garment in offer copy: a suit set or a kurti.
 export const garmentNoun = (p: Product): 'suit' | 'kurti' =>
-  ['Stitched Suit', '3-Piece Set', 'Velvet Suit', 'Unstitched'].some((t) => p.tags.includes(t)) || /suit/i.test(p.title)
+  ['Stitched Suit', '3-Piece Set', 'Velvet Suit', 'Warm Suit', 'Unstitched'].some((t) => p.tags.includes(t)) || /suit/i.test(p.title)
     ? 'suit'
     : 'kurti';
 

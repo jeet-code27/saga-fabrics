@@ -108,10 +108,10 @@ export const Navbar: React.FC<NavbarProps> = ({
         </Link>
       ) : (
         <Link
-          href="/shop?category=velvet-suits"
+          href="/shop?category=warm-suits"
           className="block bg-[#5C1329] text-[#F6E7C1] text-[11px] sm:text-xs py-2 px-4 text-center"
         >
-          <span className="font-semibold">New winter arrivals: velvet suit sets</span>
+          <span className="font-semibold">New winter arrivals: warm &amp; velvet suit sets</span>
           <span className="text-[#D9B871]"> · </span>
           <span className="hidden sm:inline">Free shipping across India · </span>
           <span className="underline underline-offset-2">Shop now</span>
