@@ -519,9 +519,9 @@ export default function AdminPage() {
                           </span>
                         </div>
                         <div className="text-right">
-                          <span className="text-[10px] text-[#78716C] block">Payment ID</span>
-                          <span className="font-mono text-[10px] text-[#5C554E] block truncate max-w-[140px]">
-                            {order.razorpayPaymentId || 'pay_simulated'}
+                          <span className={`inline-block text-[9px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded ${order.paymentMethod === 'COD' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}`}>{order.paymentMethod === 'COD' ? 'COD' : 'Prepaid'}</span>
+                          <span className="font-mono text-[10px] text-[#5C554E] block truncate max-w-[140px] mt-0.5">
+                            {order.paymentMethod === 'COD' ? 'Collect cash on delivery' : order.razorpayPaymentId || '—'}
                           </span>
                         </div>
                       </div>
@@ -566,7 +566,7 @@ export default function AdminPage() {
                       <th className="py-3.5 px-4">Customer Details</th>
                       <th className="py-3.5 px-4">Product(s) & Specification</th>
                       <th className="py-3.5 px-4">Amount</th>
-                      <th className="py-3.5 px-4">Razorpay Payment ID</th>
+                      <th className="py-3.5 px-4">Payment</th>
                       <th className="py-3.5 px-4">Status</th>
                       <th className="py-3.5 px-4 text-right">Actions</th>
                     </tr>
@@ -656,8 +656,11 @@ export default function AdminPage() {
                             )}
                           </td>
 
-                          <td className="py-4 px-4 font-mono text-[11px] text-[#5C554E]">
-                            {order.razorpayPaymentId || 'pay_simulated'}
+                          <td className="py-4 px-4 text-[11px] text-[#5C554E] align-top">
+                            <span className={`inline-block text-[9px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded ${order.paymentMethod === 'COD' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}`}>{order.paymentMethod === 'COD' ? 'COD' : 'Prepaid'}</span>
+                            <span className="font-mono block mt-1">
+                              {order.paymentMethod === 'COD' ? 'Collect on delivery' : order.razorpayPaymentId || '—'}
+                            </span>
                           </td>
 
                           <td className="py-4 px-4">
@@ -827,18 +830,28 @@ export default function AdminPage() {
                   ₹{selectedOrder.items?.reduce((s, i) => s + (i.price * (i.quantity || 1)), 0).toLocaleString('en-IN')}
                 </span>
               </div>
+              {selectedOrder.discount ? (
+                <div className="flex justify-between text-emerald-700 font-semibold">
+                  <span>Online payment discount:</span>
+                  <span>−₹{selectedOrder.discount.toLocaleString('en-IN')}</span>
+                </div>
+              ) : null}
               <div className="flex justify-between text-[#78716C]">
                 <span>Express Courier Shipping:</span>
                 <span className="font-bold text-emerald-700">FREE (Complimentary)</span>
               </div>
               <div className="flex justify-between text-sm font-bold text-[#2D2A26] pt-2 border-t border-[#EDE7E1]">
-                <span>Grand Total Paid:</span>
+                <span>{selectedOrder.paymentMethod === 'COD' ? 'Cash to Collect on Delivery:' : 'Grand Total Paid:'}</span>
                 <span className="text-[#9E6962] font-serif text-base font-bold">
                   ₹{selectedOrder.totalAmount.toLocaleString('en-IN')}
                 </span>
               </div>
               <div className="pt-2 text-[10px] sm:text-[11px] text-[#78716C] font-mono border-t border-dashed border-[#EDE7E1] flex flex-col sm:flex-row justify-between gap-1">
-                <span className="truncate">Razorpay Payment: {selectedOrder.razorpayPaymentId || 'pay_simulated'}</span>
+                <span className="truncate">
+                  {selectedOrder.paymentMethod === 'COD'
+                    ? 'Payment: Cash on Delivery'
+                    : `Razorpay Payment: ${selectedOrder.razorpayPaymentId || '—'}`}
+                </span>
                 <span className="truncate">Order ID: {selectedOrder.razorpayOrderId || selectedOrder.id}</span>
               </div>
             </div>

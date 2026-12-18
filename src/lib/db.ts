@@ -126,6 +126,10 @@ export async function saveOrder(
     totalAmount: orderData.totalAmount,
     status: orderData.status || 'Processing',
     createdAt: new Date().toISOString(),
+    paymentMethod: orderData.paymentMethod,
+    subtotal: orderData.subtotal,
+    discount: orderData.discount,
+    policyAcceptedAt: orderData.policyAcceptedAt,
   };
 
   try {

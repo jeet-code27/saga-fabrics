@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { trackInitiateCheckout } from '@/lib/metaPixel';
 import { trackGABeginCheckout } from '@/lib/gtag';
+import { prepaidDiscount, PREPAID_DISCOUNT_LABEL } from '@/lib/checkout';
 
 export const CartDrawer: React.FC = () => {
   const { cart, cartCount, cartTotal, isCartOpen, closeCart, updateQuantity, removeFromCart } =
@@ -243,6 +244,11 @@ export const CartDrawer: React.FC = () => {
                   ₹{cartTotal.toLocaleString('en-IN')}
                 </span>
               </div>
+              {prepaidDiscount(cartTotal) > 0 && (
+                <p className="text-[11px] text-[#1B4D3E] font-semibold text-right">
+                  Pay online and save {PREPAID_DISCOUNT_LABEL} (₹{prepaidDiscount(cartTotal).toLocaleString('en-IN')}) · COD available
+                </p>
+              )}
             </div>
 
             {/* Primary Action: Proceed to Checkout */}

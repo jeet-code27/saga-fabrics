@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
+import { OpenPackageNotice } from '@/components/OpenPackageNotice';
 import { ArrowLeft, RefreshCw, CheckCircle2, AlertCircle, Clock, ShieldCheck, Mail, Phone, MapPin } from 'lucide-react';
 
 export const metadata: Metadata = {
@@ -86,6 +87,7 @@ export default function RefundPolicyPage() {
 
         {/* Policy Details */}
         <div className="space-y-8 text-xs sm:text-sm text-[#5C554E] leading-relaxed">
+          <OpenPackageNotice />
           
           {/* Section 1 */}
           <section className="bg-white p-6 sm:p-8 rounded-3xl border border-[#EDE7E1] shadow-2xs space-y-3">
@@ -146,6 +148,12 @@ export default function RefundPolicyPage() {
             </p>
             <p className="text-xs text-[#2B2723]">
               Please allow <strong>5 to 7 business days</strong> for the refunded amount to reflect in your bank account or card statement after processing.
+            </p>
+            <p className="text-xs text-[#2B2723]">
+              <strong>Cash on Delivery orders:</strong> approved refunds are sent by bank transfer or UPI to the account details you share with our support team.
+            </p>
+            <p className="text-xs text-[#2B2723]">
+              <strong>Opened packages:</strong> please do not accept a parcel that is already open or tampered with at delivery. A package accepted in an opened condition will not be taken back.
             </p>
           </section>
 

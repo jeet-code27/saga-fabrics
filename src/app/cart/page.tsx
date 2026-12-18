@@ -22,6 +22,7 @@ import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { trackInitiateCheckout } from '@/lib/metaPixel';
 import { trackGABeginCheckout } from '@/lib/gtag';
+import { prepaidDiscount, PREPAID_DISCOUNT_LABEL } from '@/lib/checkout';
 
 export default function CartPage() {
   const router = useRouter();
@@ -298,6 +299,11 @@ export default function CartPage() {
                       ₹{cartTotal.toLocaleString('en-IN')}
                     </span>
                   </div>
+                  {prepaidDiscount(cartTotal) > 0 && (
+                    <p className="text-[11px] text-[#1B4D3E] font-semibold text-right">
+                      Pay online and save {PREPAID_DISCOUNT_LABEL} (₹{prepaidDiscount(cartTotal).toLocaleString('en-IN')}) · Cash on Delivery available
+                    </p>
+                  )}
                 </div>
 
                 {/* Primary Proceed Button */}

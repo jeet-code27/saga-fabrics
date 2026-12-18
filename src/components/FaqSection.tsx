@@ -41,8 +41,8 @@ const FAQS: { q: string; a: React.ReactNode; sizeChart?: boolean }[] = [
     ),
   },
   {
-    q: 'Which payment methods do you take?',
-    a: 'UPI (GPay, PhonePe, Paytm), debit and credit cards, and net banking — all through Razorpay’s secure checkout.',
+    q: 'Which payment methods do you take? Is COD available?',
+    a: 'Yes, Cash on Delivery is available. You can also pay online by UPI (GPay, PhonePe, Paytm), debit and credit cards or net banking through Razorpay, and online payments get 10% off. Please don’t accept a parcel that is already open: an opened package will not be taken back.',
   },
   {
     q: 'How do I wash it?',

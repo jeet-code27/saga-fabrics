@@ -1,6 +1,7 @@
 import nodemailer from 'nodemailer';
 import path from 'path';
 import { Order } from '@/types';
+import { OPEN_PACKAGE_NOTE } from '@/lib/checkout';
 
 // Create Nodemailer Transporter
 const createTransporter = () => {
@@ -26,6 +27,16 @@ const createTransporter = () => {
 
 const LOGO_URL = 'https://res.cloudinary.com/dnd8u5sll/image/upload/v1787209605/saga-fabrics-logo-new_skmnli.png';
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://sagafabrics.in';
+
+const isCod = (order: Order) => order.paymentMethod === 'COD';
+const inr = (n: number) => `₹${n.toLocaleString('en-IN')}`;
+const paymentLabel = (order: Order) =>
+  isCod(order) ? 'Cash on Delivery' : 'Paid online (Razorpay)';
+
+const openPackageNoteHTML = `
+  <div style="background-color: #FFF8E6; border: 1px solid #F2D58A; border-radius: 10px; padding: 12px 14px; margin-top: 20px; color: #7A5A00; font-size: 12px; line-height: 1.6;">
+    <strong>Please note:</strong> ${OPEN_PACKAGE_NOTE}
+  </div>`;
 
 function getAbsoluteImageUrl(imgUrl?: string): string {
   if (!imgUrl) return '';
@@ -183,7 +194,9 @@ export async function sendCustomerOrderConfirmationEmail(order: Order): Promise<
                   <!-- Greeting -->
                   <p style="color: #44403C; font-size: 14px; line-height: 1.6; margin-bottom: 20px;">
                     Dear <strong>${order.customer.name}</strong>,<br/>
-                    We have successfully received your payment and our team is carefully packing your order for dispatch.
+                    ${isCod(order)
+                      ? `Your Cash on Delivery order is confirmed. Please keep <strong>${inr(order.totalAmount)}</strong> ready to pay the courier when it arrives.`
+                      : 'We have successfully received your payment and our team is carefully packing your order for dispatch.'}
                   </p>
 
                   <!-- Order Items Table -->
@@ -206,14 +219,18 @@ export async function sendCustomerOrderConfirmationEmail(order: Order): Promise<
                   <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: #FAF6F0; border-radius: 10px; padding: 16px; margin-bottom: 24px;">
                     <tr>
                       <td style="color: #78716C; font-size: 13px;">Subtotal Amount:</td>
-                      <td align="right" style="color: #2D2A26; font-weight: bold; font-size: 14px;">₹${order.totalAmount.toLocaleString('en-IN')}</td>
+                      <td align="right" style="color: #2D2A26; font-weight: bold; font-size: 14px;">${inr(order.subtotal ?? order.totalAmount)}</td>
                     </tr>
+                    ${order.discount ? `<tr>
+                      <td style="color: #137333; font-size: 13px; padding-top: 6px;">Online payment discount:</td>
+                      <td align="right" style="color: #137333; font-weight: bold; font-size: 13px; padding-top: 6px;">−${inr(order.discount)}</td>
+                    </tr>` : ''}
                     <tr>
                       <td style="color: #78716C; font-size: 13px; padding-top: 6px;">Express Courier Shipping:</td>
                       <td align="right" style="color: #137333; font-weight: bold; font-size: 13px; padding-top: 6px;">FREE (Complimentary)</td>
                     </tr>
                     <tr>
-                      <td style="padding-top: 12px; border-top: 1px solid #EDE7E1; color: #2D2A26; font-size: 15px; font-weight: bold;">Total Amount Paid:</td>
+                      <td style="padding-top: 12px; border-top: 1px solid #EDE7E1; color: #2D2A26; font-size: 15px; font-weight: bold;">${isCod(order) ? 'Amount to Pay on Delivery:' : 'Total Amount Paid:'}</td>
                       <td align="right" style="padding-top: 12px; border-top: 1px solid #EDE7E1; color: #9E6962; font-size: 18px; font-weight: bold; font-family: 'Georgia', serif;">₹${order.totalAmount.toLocaleString('en-IN')}</td>
                     </tr>
                   </table>
@@ -229,9 +246,11 @@ export async function sendCustomerOrderConfirmationEmail(order: Order): Promise<
                     ${order.customer.notes ? `<div style="margin-top: 8px; font-style: italic; color: #78716C;">Customer Note: ${order.customer.notes}</div>` : ''}
                   </div>
 
+                  ${openPackageNoteHTML}
+
                   <!-- Payment Reference -->
                   <p style="color: #78716C; font-size: 11px; margin-top: 20px; font-family: monospace;">
-                    Razorpay Payment Ref: ${order.razorpayPaymentId || 'pay_simulated'} | Order ID: ${order.razorpayOrderId || 'order_simulated'}
+                    Payment: ${paymentLabel(order)}${order.razorpayPaymentId ? ` | Razorpay Ref: ${order.razorpayPaymentId}` : ''} | Order ID: ${order.id}
                   </p>
 
                 </td>
@@ -315,7 +334,7 @@ export async function sendAdminOrderNotificationEmail(order: Order): Promise<boo
               <!-- Header -->
               <tr>
                 <td>
-                  ${getEmailHeaderHTML('🛍️ NEW ORDER RECEIVED!', `Order ID: ${order.id} • Total: ₹${order.totalAmount.toLocaleString('en-IN')}`)}
+                  ${getEmailHeaderHTML(isCod(order) ? '🛍️ NEW COD ORDER!' : '🛍️ NEW ORDER RECEIVED!', `Order ID: ${order.id} • ${isCod(order) ? 'Collect' : 'Paid'}: ${inr(order.totalAmount)}`)}
                 </td>
               </tr>
 
@@ -361,14 +380,16 @@ export async function sendAdminOrderNotificationEmail(order: Order): Promise<boo
 
                   <!-- Total Amount -->
                   <div style="background-color: #FAF6F0; padding: 14px; border-radius: 10px; text-align: right;">
-                    <span style="font-size: 13px; color: #78716C;">Total Revenue Paid: </span>
-                    <strong style="font-size: 18px; color: #9E6962; font-family: 'Georgia', serif;">₹${order.totalAmount.toLocaleString('en-IN')}</strong>
+                    <span style="font-size: 13px; color: #78716C;">${isCod(order) ? 'Cash to collect on delivery: ' : 'Paid online: '}</span>
+                    <strong style="font-size: 18px; color: #9E6962; font-family: 'Georgia', serif;">${inr(order.totalAmount)}</strong>
+                    ${order.discount ? `<div style="font-size: 11px; color: #137333; margin-top: 4px;">Includes ${inr(order.discount)} online payment discount on ${inr(order.subtotal ?? order.totalAmount)}</div>` : ''}
                   </div>
 
                   <!-- Payment Info -->
                   <p style="color: #78716C; font-size: 11px; margin-top: 16px;">
-                    Razorpay Payment ID: <strong>${order.razorpayPaymentId || 'pay_simulated'}</strong><br/>
-                    Razorpay Order ID: <strong>${order.razorpayOrderId || 'order_simulated'}</strong>
+                    Payment method: <strong>${paymentLabel(order)}</strong><br/>
+                    ${order.razorpayPaymentId ? `Razorpay Payment ID: <strong>${order.razorpayPaymentId}</strong><br/>` : ''}
+                    ${order.razorpayOrderId ? `Razorpay Order ID: <strong>${order.razorpayOrderId}</strong>` : ''}
                   </p>
 
                 </td>
@@ -393,7 +414,7 @@ export async function sendAdminOrderNotificationEmail(order: Order): Promise<boo
     const info = await transporter.sendMail({
       from: FROM_EMAIL,
       to: ADMIN_EMAIL,
-      subject: `🚨 [NEW ORDER] ${order.id} - ₹${order.totalAmount} from ${order.customer.name}`,
+      subject: `🚨 [NEW ${isCod(order) ? 'COD ' : ''}ORDER] ${order.id} - ₹${order.totalAmount} from ${order.customer.name}`,
       html: htmlContent,
     });
     console.log(`[Email Service] Admin notification email sent for order ${order.id}: ${info.messageId}`);
@@ -519,7 +540,7 @@ export async function sendOrderStatusUpdateEmail(order: Order): Promise<boolean>
                     <div style="margin-bottom: 12px;">
                       ${itemsListHTML}
                       <div style="text-align: right; font-size: 13px; color: #2D2A26; margin-top: 8px;">
-                        Total Paid: <strong style="color: #9E6962; font-size: 15px; font-family: 'Georgia', serif;">₹${order.totalAmount.toLocaleString('en-IN')}</strong>
+                        ${isCod(order) ? 'Pay on delivery' : 'Total Paid'}: <strong style="color: #9E6962; font-size: 15px; font-family: 'Georgia', serif;">${inr(order.totalAmount)}</strong>
                       </div>
                     </div>
 

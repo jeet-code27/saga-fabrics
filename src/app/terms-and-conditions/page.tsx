@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
+import { OpenPackageNotice } from '@/components/OpenPackageNotice';
 import { ArrowLeft, ShieldAlert, FileText, Lock, Mail, Phone, MapPin } from 'lucide-react';
 
 export const metadata: Metadata = {
@@ -58,12 +59,13 @@ export default function TermsAndConditionsPage() {
             <h3 className="text-base font-serif font-bold">Store & Service Overview</h3>
           </div>
           <p className="text-xs sm:text-sm text-[#5C554E] leading-relaxed">
-            Welcome to <strong>Saga Fabrics</strong> (sagafabrics.in). By browsing or placing an order on our website, you agree to be bound by the following terms, conditions, and payment guidelines. All transactions are securely processed in Indian Rupees (INR) via PCI-DSS compliant payment gateway <strong>Razorpay</strong>.
+            Welcome to <strong>Saga Fabrics</strong> (sagafabrics.in). By browsing or placing an order on our website, you agree to be bound by the following terms, conditions, and payment guidelines. Online payments are securely processed in Indian Rupees (INR) via PCI-DSS compliant payment gateway <strong>Razorpay</strong>, and Cash on Delivery is also available.
           </p>
         </div>
 
         {/* Detailed Policy Sections */}
         <div className="space-y-8 text-xs sm:text-sm text-[#5C554E] leading-relaxed">
+          <OpenPackageNotice />
           
           {/* Section 1 */}
           <section className="bg-white p-6 sm:p-8 rounded-3xl border border-[#EDE7E1] shadow-2xs space-y-3">
@@ -85,11 +87,17 @@ export default function TermsAndConditionsPage() {
           <section className="bg-white p-6 sm:p-8 rounded-3xl border border-[#EDE7E1] shadow-2xs space-y-3">
             <h2 className="text-xl font-serif font-bold text-[#2B2723] flex items-center gap-2">
               <span className="w-7 h-7 rounded-full bg-[#9E6962]/10 text-[#9E6962] text-xs font-mono font-bold flex items-center justify-center">2</span>
-              Pricing & Razorpay Payment Terms
+              Pricing & Payment Terms
             </h2>
             <p>
               All prices listed on our store are in Indian Rupees (INR) and inclusive of all applicable taxes.
             </p>
+            <ul className="list-disc pl-5 space-y-1.5 text-xs text-[#2B2723]">
+              <li><strong>Prepaid (online) orders</strong> receive a 10% discount on the items total, applied automatically at checkout.</li>
+              <li><strong>Cash on Delivery orders</strong> are charged at the full listed price and paid to the courier at delivery.</li>
+              <li>By placing an order you accept these Terms, our Privacy Policy, Cancellation &amp; Refund Policy and Shipping Policy.</li>
+              <li>Please do not accept a package that is already open or tampered with. An opened package will not be taken back by us.</li>
+            </ul>
             <div className="flex items-center gap-3 pt-2 text-xs font-semibold text-[#7D8F85]">
               <Lock className="w-4 h-4 text-[#9E6962]" /> Payments are securely processed via Razorpay supporting UPI (GPay, PhonePe, Paytm), Credit/Debit Cards, and Net Banking.
             </div>

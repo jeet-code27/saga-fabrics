@@ -31,7 +31,7 @@ const HEADER = `# Saga Fabrics
 - **MSME Udyam Registration:** UDYAM-RJ-17-0677985
 - **Contact Email:** support@sagafabrics.in
 - **Delivery:** Free shipping across India; orders dispatched from Jaipur
-- **Payment:** Razorpay secure checkout (UPI, Google Pay, PhonePe, cards, net banking)
+- **Payment:** Cash on Delivery, or pay online through Razorpay (UPI, Google Pay, PhonePe, cards, net banking) and get 10% off
 - **Sizing:** Stitched pieces come in standard sizes; unstitched sets can be tailored to any size`;
 
 const POLICIES = `## Policies

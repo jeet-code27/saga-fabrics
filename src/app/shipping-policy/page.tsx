@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
+import { OpenPackageNotice } from '@/components/OpenPackageNotice';
 import { ArrowLeft, Truck, Package, MapPin, Clock, CheckCircle2, Mail, Phone, ShieldCheck, FileText } from 'lucide-react';
 
 export const metadata: Metadata = {
@@ -74,6 +75,7 @@ export default function ShippingPolicyPage() {
 
         {/* Policy Details */}
         <div className="space-y-8 text-xs sm:text-sm text-[#5C554E] leading-relaxed">
+          <OpenPackageNotice />
           
           {/* Section 1 */}
           <section className="bg-white p-6 sm:p-8 rounded-3xl border border-[#EDE7E1] shadow-2xs space-y-3">
@@ -81,8 +83,20 @@ export default function ShippingPolicyPage() {
               <CheckCircle2 className="w-5 h-5 text-[#9E6962]" /> 1. Order Processing & Packaging
             </h2>
             <p>
-              Once your payment is verified via Razorpay, our fulfillment team in Jaipur carefully inspects, folds, and packages your unstitched suit fabric sets in protective tamper-evident polybags.
+              Once your order is confirmed (online payment verified via Razorpay, or a Cash on Delivery order placed), our fulfillment team in Jaipur carefully inspects, folds, and packages your unstitched suit fabric sets in protective tamper-evident polybags.
             </p>
+          </section>
+
+          {/* Payment options */}
+          <section className="bg-white p-6 sm:p-8 rounded-3xl border border-[#EDE7E1] shadow-2xs space-y-3">
+            <h2 className="text-lg font-serif font-bold text-[#2B2723] flex items-center gap-2">
+              <ShieldCheck className="w-5 h-5 text-[#9E6962]" /> Payment Options: Online or Cash on Delivery
+            </h2>
+            <ul className="list-disc pl-5 space-y-1.5 text-xs text-[#2B2723]">
+              <li><strong>Pay online (10% off):</strong> UPI, cards or net banking through Razorpay. Prepaid orders get 10% off the items total, applied automatically at checkout.</li>
+              <li><strong>Cash on Delivery (COD):</strong> pay the courier in cash when your parcel arrives. COD orders are charged at the full listed price.</li>
+              <li>Shipping is free on both options.</li>
+            </ul>
           </section>
 
           {/* Section 2 */}

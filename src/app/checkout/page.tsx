@@ -19,11 +19,21 @@ import {
   RotateCcw,
   Sparkles,
   Mail,
+  Banknote,
+  Smartphone,
+  PackageX,
 } from 'lucide-react';
 import { OrderSuccessModal } from '@/components/OrderSuccessModal';
 import { trackInitiateCheckout, trackAddPaymentInfo, trackPurchase, setUserData } from '@/lib/metaPixel';
 import { trackGABeginCheckout, trackGAAddPaymentInfo, trackGAPurchase } from '@/lib/gtag';
 import { getDeliveryEstimate } from '@/lib/deliveryEstimator';
+import {
+  orderTotals,
+  prepaidDiscount,
+  PaymentMethod,
+  PREPAID_DISCOUNT_LABEL,
+  OPEN_PACKAGE_NOTE,
+} from '@/lib/checkout';
 
 declare global {
   interface Window {
@@ -81,6 +91,13 @@ export default function CheckoutPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [completedOrder, setCompletedOrder] = useState<Order | null>(null);
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('Prepaid');
+  const [agreed, setAgreed] = useState(false);
+
+  // Shown here and charged on the server with the same rule (src/lib/checkout.ts).
+  const totals = orderTotals(effectiveTotal, paymentMethod);
+  const onlineSaving = prepaidDiscount(effectiveTotal);
+  const isCod = paymentMethod === 'COD';
 
   const [form, setForm] = useState<CustomerInfo>({
     name: '',
@@ -176,6 +193,14 @@ export default function CheckoutPage() {
       return;
     }
 
+    if (!agreed) {
+      setError('Please tick the box to accept our store policies before placing your order.');
+      return;
+    }
+
+    // Only ids, sizes and quantities go to the server; it looks up the prices itself.
+    const lineItems = checkoutItems.map((i) => ({ productId: i.productId, size: i.size, quantity: i.quantity }));
+
     setLoading(true);
 
     // Advanced Meta Pixel matching
@@ -199,18 +224,42 @@ export default function CheckoutPage() {
       rating: 5,
       reviewsCount: 1,
     };
-    trackAddPaymentInfo(dummyProd, effectiveTotal, effectiveCount);
-    trackGAAddPaymentInfo(dummyProd, effectiveTotal, effectiveCount, firstItem.size);
+    trackAddPaymentInfo(dummyProd, totals.total, effectiveCount);
+    trackGAAddPaymentInfo(dummyProd, totals.total, effectiveCount, firstItem.size);
+
+    const onOrderPlaced = (order: Order, orderId: string) => {
+      trackPurchase({ orderId, product: dummyProd, totalAmount: order.totalAmount, quantity: effectiveCount });
+      trackGAPurchase({
+        orderId,
+        product: dummyProd,
+        totalAmount: order.totalAmount,
+        quantity: effectiveCount,
+        size: firstItem.size,
+      });
+      clearCart();
+      clearDirectBuy();
+      setCompletedOrder(order);
+    };
 
     try {
-      // 1. Create Razorpay order on server
+      if (isCod) {
+        const res = await fetch('/api/orders/cod', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ customer: form, items: lineItems, acceptedPolicies: true }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error(data.error || 'Could not place your order. Please try again.');
+        onOrderPlaced(data.order, data.order.id);
+        setLoading(false);
+        return;
+      }
+
+      // 1. Create Razorpay order on server (the server works out the discounted amount)
       const res = await fetch('/api/razorpay/create-order', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          amount: effectiveTotal,
-          receipt: `saga_${Date.now()}`,
-        }),
+        body: JSON.stringify({ items: lineItems }),
       });
 
       const orderData = await res.json();
@@ -256,34 +305,15 @@ export default function CheckoutPage() {
                 razorpay_payment_id: response.razorpay_payment_id,
                 razorpay_signature: response.razorpay_signature,
                 customer: form,
-                items: checkoutItems,
-                totalAmount: effectiveTotal,
+                items: lineItems,
+                acceptedPolicies: true,
               }),
             });
 
             const verifyData = await verifyRes.json();
 
             if (verifyRes.ok && verifyData.success) {
-              // Track successful purchase
-              trackPurchase({
-                orderId: response.razorpay_payment_id || verifyData.order?.orderId || `order_${Date.now()}`,
-                product: dummyProd,
-                totalAmount: effectiveTotal,
-                quantity: effectiveCount,
-              });
-              trackGAPurchase({
-                orderId: response.razorpay_payment_id || verifyData.order?.orderId || `order_${Date.now()}`,
-                product: dummyProd,
-                totalAmount: effectiveTotal,
-                quantity: effectiveCount,
-                size: firstItem.size,
-              });
-
-              // Clear cart and direct buy state
-              clearCart();
-              clearDirectBuy();
-
-              setCompletedOrder(verifyData.order);
+              onOrderPlaced(verifyData.order, response.razorpay_payment_id || verifyData.order.id);
             } else {
               setError(verifyData.error || 'Payment verification failed. Please contact support.');
             }
@@ -574,24 +604,137 @@ export default function CheckoutPage() {
                   </div>
                 </div>
 
+                {/* Payment method */}
+                <div className="space-y-3 pt-2">
+                  <h3 className="font-serif font-bold text-base text-[#2B2723]">Payment method</h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {([
+                      {
+                        id: 'Prepaid' as const,
+                        icon: Smartphone,
+                        title: 'Pay online',
+                        note: 'UPI, cards or netbanking',
+                        badge: onlineSaving > 0 ? `Save ${PREPAID_DISCOUNT_LABEL} · ₹${onlineSaving.toLocaleString('en-IN')} off` : `Save ${PREPAID_DISCOUNT_LABEL}`,
+                      },
+                      {
+                        id: 'COD' as const,
+                        icon: Banknote,
+                        title: 'Cash on Delivery',
+                        note: 'Pay when the parcel arrives',
+                        badge: null,
+                      },
+                    ]).map((opt) => {
+                      const selected = paymentMethod === opt.id;
+                      const Icon = opt.icon;
+                      return (
+                        <label
+                          key={opt.id}
+                          className={`relative flex items-start gap-3 p-4 rounded-2xl border-2 cursor-pointer transition-colors ${
+                            selected ? 'border-[#7A1B38] bg-[#7A1B38]/5' : 'border-[#E4D9CC] bg-white hover:border-[#C9B8A6]'
+                          }`}
+                        >
+                          <input
+                            type="radio"
+                            name="paymentMethod"
+                            value={opt.id}
+                            checked={selected}
+                            onChange={() => {
+                              setPaymentMethod(opt.id);
+                              if (error) setError(null);
+                            }}
+                            className="mt-1 accent-[#7A1B38]"
+                          />
+                          <div className="min-w-0">
+                            <span className="flex items-center gap-1.5 text-sm font-bold text-[#2B2723]">
+                              <Icon className="w-4 h-4 text-[#7A1B38]" />
+                              {opt.title}
+                            </span>
+                            <span className="block text-[11px] text-[#8A8178] mt-0.5">{opt.note}</span>
+                            {opt.badge && (
+                              <span className="inline-block mt-2 text-[10px] font-bold uppercase tracking-wide text-[#1B4D3E] bg-[#1B4D3E]/10 px-2 py-0.5 rounded">
+                                {opt.badge}
+                              </span>
+                            )}
+                          </div>
+                        </label>
+                      );
+                    })}
+                  </div>
+                  {isCod && onlineSaving > 0 && (
+                    <p className="text-[11px] text-[#63584F]">
+                      Tip: pay online instead and save ₹{onlineSaving.toLocaleString('en-IN')} on this order.
+                    </p>
+                  )}
+                </div>
+
+                {/* Open package note + policy agreement */}
+                <div className="space-y-3">
+                  <div className="p-4 rounded-2xl bg-amber-50 border border-amber-300 flex items-start gap-3">
+                    <PackageX className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
+                    <div className="text-xs text-amber-900 leading-relaxed">
+                      <p className="font-bold">Do not accept an opened package</p>
+                      <p className="mt-0.5">{OPEN_PACKAGE_NOTE}</p>
+                    </div>
+                  </div>
+
+                  <label className="flex items-start gap-3 p-4 rounded-2xl border border-[#E4D9CC] bg-[#FAF6F1]/60 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={agreed}
+                      onChange={(e) => {
+                        setAgreed(e.target.checked);
+                        if (error) setError(null);
+                      }}
+                      className="mt-0.5 w-4 h-4 accent-[#7A1B38] shrink-0"
+                    />
+                    <span className="text-xs text-[#2B2723] leading-relaxed">
+                      By placing this order, I agree to the{' '}
+                      <Link href="/terms-and-conditions" target="_blank" className="text-[#7A1B38] font-semibold underline">
+                        Terms &amp; Conditions
+                      </Link>
+                      ,{' '}
+                      <Link href="/privacy-policy" target="_blank" className="text-[#7A1B38] font-semibold underline">
+                        Privacy Policy
+                      </Link>
+                      ,{' '}
+                      <Link href="/refund-policy" target="_blank" className="text-[#7A1B38] font-semibold underline">
+                        Cancellation &amp; Refund Policy
+                      </Link>{' '}
+                      and{' '}
+                      <Link href="/shipping-policy" target="_blank" className="text-[#7A1B38] font-semibold underline">
+                        Shipping Policy
+                      </Link>
+                      , including the note above about opened packages.
+                    </span>
+                  </label>
+                </div>
+
                 {/* Primary Payment Trigger Button */}
-                <div className="pt-4 space-y-3">
+                <div className="pt-2 space-y-3">
                   <button
                     type="submit"
                     disabled={loading}
                     className="w-full py-4 px-6 bg-[#7A1B38] hover:bg-[#5C142A] text-white font-bold text-sm sm:text-base rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-3 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed group"
                   >
-                    <Lock className="w-5 h-5 text-[#B59757]" />
+                    {isCod ? <Banknote className="w-5 h-5 text-[#B59757]" /> : <Lock className="w-5 h-5 text-[#B59757]" />}
                     <span>
                       {loading
-                        ? 'Connecting to Secure Gateway...'
-                        : `Pay ₹${effectiveTotal.toLocaleString('en-IN')} with Razorpay`}
+                        ? isCod
+                          ? 'Placing your order...'
+                          : 'Connecting to Secure Gateway...'
+                        : isCod
+                          ? `Place order · Pay ₹${totals.total.toLocaleString('en-IN')} on delivery`
+                          : `Pay ₹${totals.total.toLocaleString('en-IN')} online`}
                     </span>
                   </button>
 
-                  <div className="flex items-center justify-center gap-2 text-[11px] text-[#8A8178]">
-                    <ShieldCheck className="w-4 h-4 text-[#1B4D3E]" />
-                    <span>Instant UPI (GPay/PhonePe/Paytm), Cards & NetBanking</span>
+                  <div className="flex items-center justify-center gap-2 text-[11px] text-[#8A8178] text-center">
+                    <ShieldCheck className="w-4 h-4 text-[#1B4D3E] shrink-0" />
+                    <span>
+                      {isCod
+                        ? 'Pay the courier in cash when your parcel arrives.'
+                        : 'Secured by Razorpay · UPI (GPay/PhonePe/Paytm), Cards & NetBanking'}
+                    </span>
                   </div>
 
                 </div>
@@ -787,17 +930,24 @@ export default function CheckoutPage() {
                     </span>
                   </div>
 
+                  {totals.discount > 0 && (
+                    <div className="flex justify-between text-[#1B4D3E] font-semibold">
+                      <span>Online payment discount ({PREPAID_DISCOUNT_LABEL}):</span>
+                      <span>−₹{totals.discount.toLocaleString('en-IN')}</span>
+                    </div>
+                  )}
+
                   <div className="pt-3 border-t border-[#E4D9CC] flex justify-between items-baseline">
                     <div>
                       <span className="font-serif font-bold text-base text-[#2B2723] block">
-                        Total Amount Payable
+                        {isCod ? 'Pay on Delivery' : 'Total Amount Payable'}
                       </span>
                       <span className="text-[10px] text-[#8A8178]">
-                        Inclusive of all taxes & insurance
+                        Inclusive of all taxes
                       </span>
                     </div>
                     <span className="font-serif text-2xl font-bold text-[#7A1B38]">
-                      ₹{effectiveTotal.toLocaleString('en-IN')}
+                      ₹{totals.total.toLocaleString('en-IN')}
                     </span>
                   </div>
                 </div>
@@ -806,7 +956,7 @@ export default function CheckoutPage() {
                 <div className="p-4 bg-[#FAF6F1] rounded-2xl border border-[#E4D9CC] space-y-2 text-[11px] text-[#615850]">
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#1B4D3E] shrink-0" />
-                    <span>100% Breathable Pure Cotton Guaranteed</span>
+                    <span>Free shipping across India</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#1B4D3E] shrink-0" />

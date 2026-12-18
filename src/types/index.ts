@@ -48,7 +48,14 @@ export interface Order {
   razorpayPaymentId?: string;
   customer: CustomerInfo;
   items: OrderItem[];
+  /** What the customer pays: online amount for prepaid, cash to collect for COD. */
   totalAmount: number;
   status: OrderStatus;
   createdAt: string;
+  /** Older orders have no paymentMethod; they were all prepaid via Razorpay. */
+  paymentMethod?: 'Prepaid' | 'COD';
+  subtotal?: number;
+  discount?: number;
+  /** When the customer ticked "I agree" to the store policies at checkout. */
+  policyAcceptedAt?: string;
 }

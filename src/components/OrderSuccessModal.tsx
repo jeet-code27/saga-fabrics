@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { Order } from '@/types';
 import confetti from 'canvas-confetti';
 import { CheckCircle, Package, Truck, Download, Home } from 'lucide-react';
+import { OPEN_PACKAGE_NOTE } from '@/lib/checkout';
 
 interface OrderSuccessModalProps {
   order: Order | null;
@@ -33,7 +34,7 @@ export const OrderSuccessModal: React.FC<OrderSuccessModalProps> = ({ order, onC
     window.print();
   };
 
-  const item = order.items[0];
+  const isCod = order.paymentMethod === 'COD';
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
@@ -44,7 +45,9 @@ export const OrderSuccessModal: React.FC<OrderSuccessModalProps> = ({ order, onC
           <div className="w-16 h-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center mx-auto mb-3 border border-white/30">
             <CheckCircle className="w-10 h-10 text-[#FFD700]" />
           </div>
-          <span className="text-xs uppercase tracking-widest text-[#FFD700] font-bold">Payment Verified</span>
+          <span className="text-xs uppercase tracking-widest text-[#FFD700] font-bold">
+            {isCod ? 'Cash on Delivery' : 'Payment Verified'}
+          </span>
           <h2 className="text-2xl font-bold font-serif mt-1">Order Placed Successfully!</h2>
           <p className="text-xs text-white/80 mt-1">Thank you for choosing SAGA FABRICS</p>
         </div>
@@ -59,8 +62,11 @@ export const OrderSuccessModal: React.FC<OrderSuccessModalProps> = ({ order, onC
               <strong className="text-[#8B263E] text-sm font-bold">{order.id}</strong>
             </div>
             <div className="text-right">
-              <span className="text-[#78716C] block">Razorpay ID</span>
-              <strong className="text-[#1C1917] font-mono">{order.razorpayPaymentId || 'pay_verified'}</strong>
+              <span className="text-[#78716C] block">{isCod ? 'Pay on delivery' : 'Paid online'}</span>
+              <strong className="text-[#1C1917] text-sm font-bold">₹{order.totalAmount.toLocaleString('en-IN')}</strong>
+              {!isCod && order.discount ? (
+                <span className="block text-[10px] text-[#1B4D3E] font-semibold">You saved ₹{order.discount.toLocaleString('en-IN')}</span>
+              ) : null}
             </div>
           </div>
 
@@ -114,6 +120,10 @@ export const OrderSuccessModal: React.FC<OrderSuccessModalProps> = ({ order, onC
               <p className="text-[11px] text-emerald-800">Order confirmation & live courier tracking updates will be sent to your registered Email address.</p>
             </div>
           </div>
+
+          <p className="p-3 bg-amber-50 rounded-2xl border border-amber-200 text-[11px] text-amber-900 leading-relaxed">
+            <strong>Please note:</strong> {OPEN_PACKAGE_NOTE}
+          </p>
 
         </div>
 
