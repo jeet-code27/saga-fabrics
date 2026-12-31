@@ -4,6 +4,12 @@ import React, { useEffect, useRef, useState } from 'react';
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL, REELS } from '@/lib/social';
 import { SocialIcon } from '@/components/SocialIcons';
 
+/**
+ * Height of the strip Instagram draws under the video (link, like and comment icons, like count,
+ * comment box). It can't be switched off, so the card is cut just above it.
+ */
+const FOOTER_HEIGHT = 152;
+
 /** Instagram's own player. Loads only when the visitor scrolls near it, to keep the page fast. */
 const Reel = ({ code, by, note }: (typeof REELS)[number]) => {
   const boxRef = useRef<HTMLDivElement>(null);
@@ -47,15 +53,16 @@ const Reel = ({ code, by, note }: (typeof REELS)[number]) => {
     <figure className="snap-center shrink-0 w-[328px] md:w-[360px]">
       <div
         ref={boxRef}
-        style={{ height }}
-        className="rounded-2xl overflow-hidden border border-[#E4D9CC] bg-white flex items-center justify-center"
+        style={{ height: height - FOOTER_HEIGHT }}
+        className={`rounded-2xl overflow-hidden border border-[#E4D9CC] bg-white flex justify-center ${near ? 'items-start' : 'items-center'}`}
       >
         {near ? (
           <iframe
             ref={frameRef}
             src={`https://www.instagram.com/reel/${code}/embed/`}
             title={`Instagram reel by ${by}: ${note}`}
-            className="w-full h-full block"
+            style={{ height }}
+            className="w-full shrink-0 block"
             allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
             scrolling="no"
             allowFullScreen
