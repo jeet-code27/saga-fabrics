@@ -4,6 +4,7 @@ import React from 'react';
 import { MapPin, Phone, Mail, Globe, Share2, ShieldCheck, Lock, Ruler } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { SocialLinks } from '@/components/SocialIcons';
 
 interface FooterProps {
   onOpenSizeChart?: () => void;
@@ -44,6 +45,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenSizeChart }) => {
             <p className="text-xs text-[#8A8178] leading-relaxed">
               Hand-embroidered suits, kurtis and jewellery from a small studio in Jaipur, run by Gaurav &amp; Sonica.
             </p>
+            <SocialLinks tone="dark" />
           </div>
 
           {/* Quick Links */}

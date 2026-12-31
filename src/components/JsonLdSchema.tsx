@@ -1,3 +1,4 @@
+import { SOCIAL_LINKS } from '@/lib/social';
 import React from 'react';
 
 export const JsonLdSchema: React.FC = () => {
@@ -41,9 +42,7 @@ export const JsonLdSchema: React.FC = () => {
       opens: '09:00',
       closes: '19:00',
     },
-    sameAs: [
-      'https://sagafabrics.in',
-    ],
+    sameAs: SOCIAL_LINKS.map((s) => s.href),
   };
 
   const websiteSchema = {

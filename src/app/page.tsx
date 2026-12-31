@@ -23,6 +23,7 @@ import { ProductCard } from '@/components/ProductCard';
 import { CraftStory } from '@/components/CraftStory';
 import { StyleGuide } from '@/components/StyleGuide';
 import { CustomerReviews } from '@/components/CustomerReviews';
+import { InstagramReels } from '@/components/InstagramReels';
 import { FaqSection } from '@/components/FaqSection';
 import { AtelierLocation } from '@/components/AtelierLocation';
 import { Footer } from '@/components/Footer';
@@ -174,6 +175,9 @@ export default function HomePage() {
 
         {/* Founders' story and how pieces are made */}
         <CraftStory />
+
+        {/* Creators wearing our pieces */}
+        <InstagramReels />
 
         {/* Customer reviews */}
         <CustomerReviews />

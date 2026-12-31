@@ -2,6 +2,7 @@
 
 import React, { useState, useRef } from 'react';
 import Link from 'next/link';
+import { SocialLinks } from '@/components/SocialIcons';
 import Image from 'next/image';
 import { ShoppingBag, Menu, X, Ruler, ChevronDown, ArrowRight, Search, Mail } from 'lucide-react';
 import { trackSearch } from '@/lib/metaPixel';
@@ -298,6 +299,9 @@ export const Navbar: React.FC<NavbarProps> = ({
               <Mail className="w-4 h-4 text-[#7A1B38] shrink-0" />
               Email us: support@sagafabrics.in
             </a>
+            <div className="px-2 pt-2 pb-3">
+              <SocialLinks tone="light" />
+            </div>
           </nav>
         </div>
       )}
